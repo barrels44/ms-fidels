@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catalog Admin | Ms Fidels Luxury</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <section class="login-screen" id="login-screen" hidden>
+      <div class="login-card">
+        <div class="login-brand">
+          <span class="brand-mark">MF</span>
+          <div><strong>Ms Fidels Luxury</strong><small>Admin portal</small></div>
+        </div>
+        <h1>Welcome back</h1>
+        <p>Sign in to manage products and receive customer orders.</p>
+        <form id="login-form">
+          <label>
+            <span>Email</span>
+            <input id="login-email" type="email" autocomplete="username" required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="login-password" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="button button-primary" type="submit" id="login-submit">Sign in</button>
+          <p class="login-error" id="login-error" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <div id="admin-app" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">MF</span>
+        <span><strong>Ms Fidels</strong><small>Luxury</small></span>
+      </a>
+      <nav>
+        <a class="active" href="#catalog">Catalog</a>
+        <a href="#orders">Orders</a>
+        <a href="index.html" target="_blank" rel="noreferrer">View storefront</a>
+      </nav>
+      <button class="sign-out" id="sign-out">Sign out</button>
+    </aside>
+
+    <main>
+      <header class="admin-header">
+        <div>
+          <p>Ms Fidels Luxury</p>
+          <h1>Catalog manager</h1>
+        </div>
+        <button class="button button-primary" id="add-product">+ Add product</button>
+      </header>
+
+      <section class="stats" aria-label="Catalog statistics">
+        <article><span>Total products</span><strong id="total-products">0</strong></article>
+        <article><span>Categories</span><strong id="total-categories">0</strong></article>
+        <article><span>Catalog value</span><strong id="catalog-value">₦0</strong></article>
+      </section>
+
+      <section class="orders-panel" id="orders">
+        <div class="panel-heading">
+          <div>
+            <h2>Customer orders</h2>
+            <p>New orders from the storefront appear here.</p>
+          </div>
+          <button class="button button-secondary" id="refresh-orders">Refresh</button>
+        </div>
+        <div class="orders-list" id="orders-list"></div>
+        <div class="empty" id="orders-empty" hidden>
+          <h3>No orders yet</h3>
+          <p>Customer orders will appear here when they submit the cart.</p>
+        </div>
+      </section>
+
+      <section class="catalog-panel" id="catalog">
+        <div class="panel-heading">
+          <div>
+            <h2>Products</h2>
+            <p>Changes appear on the storefront after you save.</p>
+          </div>
+          <label class="search-field">
+            <span>Search</span>
+            <input id="admin-search" type="search" placeholder="Search products…" />
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Label</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="product-table"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="admin-empty" hidden>
+          <h3>No products found</h3>
+          <p>Try another search or add a new product.</p>
+        </div>
+      </section>
+
+      <section class="notice">
+        <strong>Important:</strong>
+        <span id="mode-note">Local mode is active. Changes stay in this browser.</span>
+      </section>
+
+      <div class="admin-actions">
+        <button class="button button-secondary" id="export-catalog">Export catalog JSON</button>
+        <button class="button button-secondary" id="reset-catalog">Restore sample catalog</button>
+      </div>
+    </main>
+    </div>
+
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <section class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading">
+        <div>
+          <p>Catalog item</p>
+          <h2 id="modal-title">Add product</h2>
+        </div>
+        <button id="modal-close" aria-label="Close">×</button>
+      </div>
+      <form id="product-form">
+        <input id="product-id" type="hidden" />
+        <label>
+          <span>Product name</span>
+          <input id="product-name" required maxlength="80" />
+        </label>
+        <div class="form-grid">
+          <label>
+            <span>Category</span>
+            <select id="product-category" required>
+              <option>Dresses</option>
+              <option>Men</option>
+              <option>Jeans</option>
+              <option>Shoes</option>
+              <option>Nightwear</option>
+              <option>Unisex</option>
+              <option>Accessories</option>
+            </select>
+          </label>
+          <label>
+            <span>Price (NGN)</span>
+            <input id="product-price" type="number" min="0" step="100" required />
+          </label>
+        </div>
+        <label>
+          <span>Image URL</span>
+          <input id="product-image" type="url" placeholder="https://…" />
+          <small>Or upload a product photo (cloud mode only).</small>
+        </label>
+        <label>
+          <span>Upload product photo</span>
+          <input id="product-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+        </label>
+        <div class="form-grid">
+          <label>
+            <span>Badge label</span>
+            <input id="product-label" maxlength="24" placeholder="New, Popular…" />
+          </label>
+          <label class="checkbox-field">
+            <input id="product-featured" type="checkbox" />
+            <span>Show in new arrivals</span>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button class="button button-secondary" id="modal-cancel" type="button">Cancel</button>
+          <button class="button button-primary" type="submit">Save product</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="toast" id="admin-toast" role="status" aria-live="polite"></div>
+    <script src="catalog.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>
